@@ -8,6 +8,7 @@ std::string vendorName(A_HardwareDevice::Vendor vendor) {
     case A_HardwareDevice::Vendor::NVIDIA: return "NVIDIA";
     case A_HardwareDevice::Vendor::AMD: return "AMD";
     case A_HardwareDevice::Vendor::INTEL: return "INTEL";
+    case A_HardwareDevice::Vendor::GENERIC: return "Generic";
     }
     return "UNKNOWN";
 }
@@ -28,7 +29,7 @@ std::string hardwareTypeName(A_HardwareDevice::HardwareType type) {
 TelemetrySnapshot A_HardwareDevice::snapshot() const {
     TelemetrySnapshot snapshot;
     snapshot.name = name;
-    snapshot.vendor = vendorName(vendor);
+    snapshot.vendor = vendor_override.empty() ? vendorName(vendor) : vendor_override;
     snapshot.hardware_type = hardwareTypeName(hw_type);
     snapshot.sensors.reserve(dev_sensors.size());
     for (const auto& sensor : dev_sensors) {

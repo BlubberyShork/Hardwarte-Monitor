@@ -4,6 +4,8 @@
 #include "ThreadManager.h"
 #include "hardware/pipeline_workers/CPUPipelineWorker.h"
 #include "hardware/pipeline_workers/GPUPipelineWorker.h"
+#include "hardware/pipeline_workers/NetworkPipelineWorker.h"
+#include "hardware/pipeline_workers/StoragePipelineWorker.h"
 #include "wmi/WbemManager.h"
 
 #include <functional>
@@ -20,15 +22,13 @@ HardwareManager::HardwareManager(WbemManager* wbem, std::shared_ptr<ClientQueue>
     // workers_.push_back(std::make_unique<StorageDevicePipelineWorker>(*queue_));
 }
 
-// TODO - Implement NetworkPipelineWorker, StorageDevicePipelineWorker, and MotherboardPipelineWorker
 HardwareManager::HardwareManager(std::shared_ptr<ClientQueue> queue)
     : queue_(std::move(queue))
     , thrd_mngr_(std::make_unique<ThreadManager>()) {
     workers_.push_back(std::make_unique<GPUPipelineWorker>(*queue_));
     workers_.push_back(std::make_unique<CPUPipelineWorker>(*queue_));
-    // workers_.push_back(std::make_unique<MotherboardPipelineWorker>(*queue_));
-    // workers_.push_back(std::make_unique<NetworkPipelineWorker>(*queue_));
-    // workers_.push_back(std::make_unique<StorageDevicePipelineWorker>(*queue_));
+    workers_.push_back(std::make_unique<NetworkPipelineWorker>(*queue_));
+    workers_.push_back(std::make_unique<StoragePipelineWorker>(*queue_));
 }
 
 HardwareManager::~HardwareManager() {

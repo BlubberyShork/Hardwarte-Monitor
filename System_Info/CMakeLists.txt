@@ -61,6 +61,10 @@ set(WINDOWS_SOURCES
     hardware/GPU/AMD/Interop/ADL.cpp
     hardware/GPU/NVIDIA/NvidiaPool.cpp
     hardware/GPU/NVIDIA/NvidiaLiveGPUMetrics.cpp
+    hardware/Network/NetworkLiveMetrics.cpp
+    hardware/Storage/StorageLiveMetrics.cpp
+    hardware/pipeline_workers/NetworkPipelineWorker.cpp
+    hardware/pipeline_workers/StoragePipelineWorker.cpp
     ${CMAKE_SOURCE_DIR}/../third_party/adlx/SDK/ADLXHelper/Windows/Cpp/ADLXHelper.cpp
     ${CMAKE_SOURCE_DIR}/../third_party/adlx/SDK/Platform/Windows/WinAPIs.cpp
 )
@@ -94,6 +98,7 @@ set(WINDOWS_LINK_DIRS
 set(WINDOWS_LINK_LIBS
     dxgi
     nvapi64
+    iphlpapi
 )
 
 # =============================================================================

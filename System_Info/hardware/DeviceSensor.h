@@ -13,7 +13,8 @@ namespace Sensors {
 		POWER,        // W
 		MEMORY,       // MB
 		VOLTAGE,      // mV
-		FAN_SPEED     // RPM
+		FAN_SPEED,    // RPM
+		DATA_RATE     // MB/s
 	};
 
 	// Unit is derived from SensorType via a traits struct
@@ -30,6 +31,7 @@ namespace Sensors {
 	template<> struct SensorTraits<SensorType::MEMORY>		{ static constexpr const char* unit = "MB"; };
 	template<> struct SensorTraits<SensorType::VOLTAGE>		{ static constexpr const char* unit = "V"; };
 	template<> struct SensorTraits<SensorType::FAN_SPEED>	{ static constexpr const char* unit = "RPM"; };
+	template<> struct SensorTraits<SensorType::DATA_RATE>	{ static constexpr const char* unit = "MB/s"; };
 
 	// TODO - This might not even need to exist, slightly overengineered for now
 	// Keep it around for now in case a reason arises and we need another sensor implementation 

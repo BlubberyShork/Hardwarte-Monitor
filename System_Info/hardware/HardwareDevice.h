@@ -15,7 +15,8 @@ public:
 	enum class Vendor {
 		NVIDIA,
 		AMD,
-		INTEL
+		INTEL,
+		GENERIC
 	};
 
 	enum class HardwareType {
@@ -45,11 +46,13 @@ public:
 	const std::string&  getName()   const { return name; }
 	Vendor              getVendor() const { return vendor; }
 	HardwareType        getType()   const { return hw_type; }
+	const std::string&  getVendorOverride() const { return vendor_override; }
 
 protected:
 	Vendor vendor;
 	HardwareType hw_type;
 	std::string name;
+	std::string vendor_override;
 	
     template<Sensors::SensorType T>
 	void addSensor(std::string name, float init_val = {}) {
